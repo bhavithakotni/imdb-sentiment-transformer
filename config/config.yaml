@@ -1,0 +1,19 @@
+artifacts_root: artifacts
+
+data_ingestion:
+  root_dir: artifacts/data_ingestion/Train
+  source_url: C:\Users\prasa\Downloads\archive (8).zip
+  unzip_dir: artifacts/data_ingestion
+  local_file_dir: artifacts/data_ingestion/imdb
+
+input_data:
+  root_dir: artifacts/input_data
+  model_dir: artifacts/input_data/model_dir.h5
+  local_file: artifacts/input_data/local_file
+mha:
+  root_dir: artifacts/mha
+  model_dir: artifacts/mha/model_dir
+classifier:
+  root_dir: artifacts/classifier
+  model_dir: artifacts/classifier/model_dir
+  local_dir: artifacts/classifier/weights.weights.h5

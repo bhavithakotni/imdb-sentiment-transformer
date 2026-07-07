@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IMDB Sentiment Analyzer</title>
+    <style>
+        body { font-family: Arial; max-width: 700px; 
+               margin: 50px auto; padding: 20px; }
+        textarea { width: 100%; height: 150px; padding: 10px; 
+                   font-size: 14px; }
+        button { background: #e50914; color: white; padding: 12px 30px;
+                 border: none; font-size: 16px; cursor: pointer; 
+                 margin-top: 10px; border-radius: 5px; }
+        #result { margin-top: 20px; font-size: 24px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🎬 IMDB Review Sentiment Analyzer</h1>
+    <textarea id="review" placeholder="Paste your movie review here..."></textarea>
+    <br>
+    <button onclick="predict()">Analyze Sentiment</button>
+    <div id="result"></div>
+
+    <script>
+        async function predict() {
+            const review = document.getElementById('review').value;
+            const form   = new FormData();
+            form.append('review', review);
+
+            const res  = await fetch('/predict', {method:'POST', body:form});
+            const data = await res.json();
+
+            document.getElementById('result').innerHTML =
+                `${data.sentiment} — Confidence: ${data.confidence}`;
+        }
+    </script>
+</body>
+</html>

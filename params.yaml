@@ -1,0 +1,6 @@
+d_model: 64
+num_heads: 4
+dff: 256
+num_words: 10000
+max_seq_len: 200
+batch_size: 32

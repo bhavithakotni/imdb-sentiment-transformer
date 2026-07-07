@@ -2,6 +2,11 @@
 __pycache__/
 *.py[cod]
 *$py.class
+artifacts/
+*.egg-info/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
 
 # C extensions
 *.so
